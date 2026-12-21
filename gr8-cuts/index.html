@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gr8 Cuts · Website preview</title>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-deep: #ece4d3;
+      --ink: #1d1a16;
+      --ink-soft: #5b544a;
+      --accent: #7a1f1f;
+      --accent-ink: #fff8ee;
+      --rule: #d6cbb5;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    .preview-banner { background: var(--ink); color: var(--paper); font-size: 13px; text-align: center; padding: 8px 16px; }
+
+    header.hero { padding: 56px 0 40px; border-bottom: 1px solid var(--rule); }
+    .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 9vw, 72px); line-height: 1.02; margin: 0 0 16px; }
+    .lede { font-size: 18px; color: var(--ink-soft); max-width: 34ch; margin: 0 0 28px; }
+    .rating { display: inline-flex; gap: 8px; align-items: baseline; font-size: 15px; margin-bottom: 28px; }
+    .rating strong { font-family: var(--serif); font-size: 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--accent); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { color: var(--accent); }
+
+    section { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+    h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; margin: 0 0 24px; }
+    .note { font-size: 13px; color: var(--ink-soft); margin-top: 16px; }
+
+    .price-list { list-style: none; padding: 0; margin: 0; }
+    .price-list li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
+    .price-list .item { font-weight: 600; }
+    .price-list .dots { flex: 1; }
+    .price-list .price { font-family: var(--serif); font-size: 18px; white-space: nowrap; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .photo { aspect-ratio: 4 / 5; background: var(--paper-deep); border: 1px dashed var(--rule); display: grid; place-items: center; text-align: center; color: var(--ink-soft); font-size: 14px; padding: 12px; }
+
+    .reviews { display: grid; gap: 20px; }
+    blockquote { margin: 0; padding: 20px 22px; background: #fffaf1; border-left: 4px solid var(--accent); }
+    blockquote p { font-family: var(--serif); font-size: 19px; margin: 0 0 10px; }
+    blockquote footer { font-size: 14px; color: var(--ink-soft); }
+
+    .visit { display: grid; gap: 28px; }
+    .visit dt { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    .visit dd { margin: 4px 0 18px; font-size: 18px; }
+
+    footer.site { padding: 32px 0 96px; font-size: 13px; color: var(--ink-soft); }
+
+    .call-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; }
+    .call-bar .btn { flex: 1; text-align: center; box-shadow: 0 6px 18px rgba(29, 26, 22, .25); }
+
+    /* Bold: dark shop, gold accent, big uppercase sans headlines */
+    .theme-bold {
+      --paper: #141414; --paper-deep: #1f1f1f; --ink: #f4f1ea; --ink-soft: #a8a39a;
+      --accent: #d4a849; --accent-ink: #141414; --rule: #2e2e2e;
+      --serif: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    }
+    .theme-bold h1, .theme-bold h2 { text-transform: uppercase; letter-spacing: .02em; font-weight: 800; }
+    .theme-bold .preview-banner { background: var(--accent); color: var(--accent-ink); }
+    .theme-bold blockquote { background: var(--paper-deep); }
+    .theme-bold .photo { border-color: #3a3a3a; }
+
+    /* Warm: cream, deep teal and copper, softer serif */
+    .theme-warm {
+      --paper: #fbf6ee; --paper-deep: #efe3d0; --ink: #12302f; --ink-soft: #4f6261;
+      --accent: #b5652b; --accent-ink: #fffaf2; --rule: #e0d2bb;
+    }
+    .theme-warm header.hero { background: #12302f; color: #fbf6ee; border-bottom: 0; }
+    .theme-warm header.hero .lede, .theme-warm header.hero .rating { color: #d9e3df; }
+    .theme-warm header.hero .eyebrow { color: #e7a56e; }
+    .theme-warm header.hero .btn-ghost { color: #fbf6ee; border-color: #fbf6ee; }
+    .theme-warm h2 { font-style: italic; }
+
+    @media (min-width: 720px) {
+      .gallery { grid-template-columns: repeat(4, 1fr); }
+      .reviews { grid-template-columns: 1fr 1fr; }
+      .visit { grid-template-columns: 1fr 1fr; }
+      .call-bar { display: none; }
+      footer.site { padding-bottom: 32px; }
+    }
+  </style>
+</head>
+<body class="theme-warm">
+  <div class="preview-banner" role="note">
+    Website preview made by Ali, a web design student in Leicester for Gr8 Cuts. This is not the official site, and nothing here is live.
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Barbers in Wigston, Leicester</p>
+      <h1>Gr8 Cuts</h1>
+      <p class="lede">Your local barbers on Shackerdale Road. Great cuts at great prices, open six days a week.</p>
+      <!--RATING-->
+      <p class="rating"><strong>4.6★</strong> from 102 Google reviews</p>
+      <!--/RATING-->
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:01162887929">Call 0116 288 7929</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Gr8+Cuts+82+Shackerdale+Rd+Wigston+Leicester+LE2+6HS" target="_blank" rel="noopener">Find us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="prices">
+      <div class="wrap">
+        <h2 id="prices">Cuts &amp; prices</h2>
+        <ul class="price-list">
+          <li><span class="item">Haircut</span><span class="dots"></span><span class="price">£–</span></li>
+          <li><span class="item">Skin fade</span><span class="dots"></span><span class="price">£–</span></li>
+          <li><span class="item">Beard trim &amp; shape</span><span class="dots"></span><span class="price">£–</span></li>
+          <li><span class="item">Cut &amp; beard</span><span class="dots"></span><span class="price">£–</span></li>
+          <li><span class="item">Kids (under 12)</span><span class="dots"></span><span class="price">£–</span></li>
+        </ul>
+        <p class="note">Your real services and prices go here.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="work">
+      <div class="wrap">
+        <h2 id="work">Fresh from the chair</h2>
+        <div class="gallery">
+          <div class="photo">Your photo here</div>
+          <div class="photo">Your photo here</div>
+          <div class="photo">Your photo here</div>
+          <div class="photo">Your photo here</div>
+        </div>
+        <p class="note">Your own photos of your work go here, or it can link straight to your Instagram.</p>
+      </div>
+    </section>
+
+    <!--REVIEWS-->
+    <section aria-labelledby="reviews">
+      <div class="wrap">
+        <h2 id="reviews">What customers say</h2>
+        <div class="reviews">
+          <blockquote><p>“Amazing place, great environment and brilliant staff.”</p><footer>Google reviewer, Google review</footer></blockquote>
+<blockquote><p>“Me and my 2 sons are regular customers and I would highly recommend them.”</p><footer>Google reviewer, Google review</footer></blockquote>
+        </div>
+        <p class="note">Quoted from public Google reviews.</p>
+      </div>
+    </section>
+    <!--/REVIEWS-->
+
+    <section aria-labelledby="visit">
+      <div class="wrap visit">
+        <div>
+          <h2 id="visit">Come say hello</h2>
+          <dl>
+            <dt>Address</dt>
+            <dd>82 Shackerdale Rd, Wigston, LE2 6HS</dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:01162887929">0116 288 7929</a></dd>
+          </dl>
+        </div>
+        <div>
+          <dl>
+            <dt>Opening hours</dt>
+            <dd>Your opening hours go here</dd>
+          </dl>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Gr8+Cuts+82+Shackerdale+Rd+Wigston+Leicester+LE2+6HS" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">Preview by Ali, a web design student in Leicester</div>
+  </footer>
+
+  <div class="call-bar">
+    <a class="btn btn-primary" href="tel:01162887929">Call Gr8 Cuts</a>
+  </div>
+</body>
+</html>
